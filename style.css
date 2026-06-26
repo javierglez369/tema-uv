@@ -1,0 +1,375 @@
+/*
+Theme Name: Tema Principal del Sitio UV
+Theme URI: https://www.temauv.com.mx
+Author: Equipo de Desarrollo de Wordpress UV
+Author URI: https://www.temauv.com.mx/desarrollo
+Description: Tema clásico para sitio de portafolio profesional.
+Version: 1.0.0
+*/
+
+/* =============================================
+   IMPORTACIÓN DE TIPOGRAFÍA — Google Fonts
+   Inter: tipografía moderna y altamente legible,
+   ideal para contenido institucional y educativo.
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* =============================================
+   VARIABLES CSS PERSONALIZADAS
+   Definen la paleta institucional de la UV.
+   Usarlas con var(--nombre-variable) en cualquier
+   regla CSS del tema.
+   ============================================= */
+:root {
+    --uv-azul:        #003c71;   /* Azul institucional UV */
+    --uv-azul-claro:  #005ba1;   /* Variante más clara para hovers */
+    --uv-verde:       #2e7d32;   /* Verde complementario UV */
+    --uv-dorado:      #f5a623;   /* Dorado — color de acento / CTA */
+    --uv-gris-fondo:  #f4f6f9;   /* Fondo general de la página */
+    --uv-gris-borde:  #dee2e6;   /* Color de bordes y separadores */
+    --uv-texto:       #212529;   /* Color principal del texto */
+    --uv-texto-suave: #6c757d;   /* Texto secundario / metadatos */
+    --radio-tarjeta:  0.75rem;   /* Border-radius para cards */
+    --sombra-suave:   0 2px 12px rgba(0, 60, 113, 0.08); /* Sombra institucional */
+}
+
+/* =============================================
+   ESTILOS BASE DEL CUERPO (body)
+   Sobreescribe Bootstrap para usar la paleta UV
+   y la tipografía Inter.
+   ============================================= */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1rem;
+    background-color: var(--uv-gris-fondo);
+    color: var(--uv-texto);
+    line-height: 1.7;
+}
+
+/* =============================================
+   SOBREESCRITURA DE COLORES PRIMARIOS DE BOOTSTRAP
+   Bootstrap usa --bs-primary. Al redefinirlo aquí
+   junto con sus variantes RGB, todos los componentes
+   que usen btn-primary, text-primary, etc. adoptarán
+   el azul UV sin necesidad de agregar clases extra.
+   ============================================= */
+:root {
+    --bs-primary:         #003c71;
+    --bs-primary-rgb:     0, 60, 113;
+    --bs-link-color:      #003c71;
+    --bs-link-hover-color:#005ba1;
+}
+
+/* =============================================
+   NAVBAR — Barra de navegación superior
+   Bootstrap genera la estructura base. Aquí se
+   añaden detalles de marca: sombra, colores de
+   links y efecto de subrayado animado en hover.
+   ============================================= */
+.navbar {
+    border-bottom: 3px solid var(--uv-dorado);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo / nombre del sitio en la barra */
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--uv-azul) !important;
+    letter-spacing: -0.02em;
+}
+
+/* Links individuales del menú */
+.navbar .nav-link {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--uv-texto) !important;
+    padding-inline: 1rem !important;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+/* Línea animada bajo el link al hacer hover */
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background-color: var(--uv-azul);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: var(--uv-azul) !important;
+}
+
+.navbar .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* Link activo (página actual) */
+.navbar .nav-link.current-menu-item,
+.navbar .current-menu-item > a {
+    color: var(--uv-azul) !important;
+    font-weight: 600;
+}
+
+/* =============================================
+   HERO — Sección principal de la portada
+   Sección minimalista centrada con degradado
+   institucional de azul UV y texto en blanco.
+   ============================================= */
+.home-hero {
+    background: linear-gradient(135deg, var(--uv-azul) 0%, var(--uv-azul-claro) 100%);
+    color: #ffffff;
+    padding: 6rem 1.5rem;
+    text-align: center;
+}
+
+.home-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Tamaño fluido según pantalla */
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+}
+
+.home-hero p {
+    font-size: 1.25rem;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+/* Botón CTA del hero — usa el dorado UV como acento */
+.home-hero .btn-hero {
+    background-color: var(--uv-dorado);
+    color: #1a1a1a;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;   /* Botón tipo "pill" */
+    border: none;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(245, 166, 35, 0.4);
+}
+
+.home-hero .btn-hero:hover {
+    background-color: #e6951a;
+    transform: translateY(-2px);     /* Efecto de elevación sutil */
+    box-shadow: 0 6px 20px rgba(245, 166, 35, 0.5);
+}
+
+/* =============================================
+   TARJETAS DE POST (index.php / archive.php)
+   Cada entrada del blog se presenta como una
+   tarjeta Bootstrap con borde izquierdo de color
+   UV y efecto de elevación en hover.
+   ============================================= */
+.post-item.card {
+    border: none;
+    border-left: 4px solid var(--uv-azul);
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-item.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 60, 113, 0.15);
+}
+
+/* Título del post dentro de la tarjeta */
+.post-item .card-title a {
+    color: var(--uv-azul);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.post-item .card-title a:hover {
+    color: var(--uv-azul-claro);
+    text-decoration: underline;
+}
+
+/* =============================================
+   METABOX — Información de metadatos del post
+   Muestra autor, fecha y categorías con estilo
+   discreto y legible.
+   ============================================= */
+.metabox {
+    font-size: 0.875rem;
+    color: var(--uv-texto-suave);
+    border-top: 1px solid var(--uv-gris-borde);
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.metabox a {
+    color: var(--uv-azul);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.metabox a:hover {
+    text-decoration: underline;
+}
+
+/* =============================================
+   PÁGINA CON SUBPÁGINAS — Sidebar de navegación
+   Aparece en page.php cuando una página tiene
+   hijos o padre. Lista de navegación contextual.
+   ============================================= */
+.page-links {
+    background-color: #ffffff;
+    border-radius: var(--radio-tarjeta);
+    padding: 1.25rem;
+    box-shadow: var(--sombra-suave);
+    border-top: 3px solid var(--uv-azul);
+}
+
+.page-links__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--uv-azul);
+    margin-bottom: 0.75rem;
+}
+
+/* Lista de subpáginas generada por wp_list_pages() */
+.page-links .min-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.page-links .min-list li a {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    color: var(--uv-texto);
+    text-decoration: none;
+    border-radius: 0.4rem;
+    font-size: 0.9rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.page-links .min-list li a:hover {
+    background-color: var(--uv-gris-fondo);
+    color: var(--uv-azul);
+}
+
+/* =============================================
+   CONTENIDO GENÉRICO — Área del contenido principal
+   Afecta el texto generado por the_content() y
+   the_excerpt() en todas las plantillas.
+   ============================================= */
+.generic-content {
+    line-height: 1.8;
+    color: var(--uv-texto);
+}
+
+.generic-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* =============================================
+   PAGINACIÓN — Números de página
+   Bootstrap no estiliza el output de paginate_links()
+   de WordPress directamente. Se añaden reglas para
+   que los links se vean como botones de paginación.
+   ============================================= */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.pagination-wrapper .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--uv-gris-borde);
+    border-radius: 0.5rem;
+    color: var(--uv-azul);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.pagination-wrapper .page-numbers:hover {
+    background-color: var(--uv-azul);
+    color: #ffffff;
+    border-color: var(--uv-azul);
+}
+
+.pagination-wrapper .page-numbers.current {
+    background-color: var(--uv-azul);
+    color: #ffffff;
+    border-color: var(--uv-azul);
+    font-weight: 700;
+}
+
+/* =============================================
+   FOOTER — Pie de página
+   Fondo oscuro con texto claro para contraste
+   visual y separación clara del contenido.
+   ============================================= */
+.site-footer {
+    background-color: var(--uv-azul);
+    color: rgba(255, 255, 255, 0.85);
+    padding: 2rem 0;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+}
+
+.site-footer a {
+    color: var(--uv-dorado);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* =============================================
+   ÁREA DE CONTENIDO ÚNICO (single.php / page.php)
+   Estilo para la card que envuelve el contenido
+   completo de una entrada o página individual.
+   ============================================= */
+.single-post-card,
+.page-card {
+    background-color: #ffffff;
+    border-radius: var(--radio-tarjeta);
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+}
+
+/* Encabezado interno de la card con acento UV */
+.single-post-card .entry-header,
+.page-card .entry-header {
+    border-bottom: 3px solid var(--uv-azul);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Encabezado de archivo (archive.php) */
+.archive-header {
+    border-bottom: 2px solid var(--uv-gris-borde);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.archive-header .page-title {
+    color: var(--uv-azul);
+}
